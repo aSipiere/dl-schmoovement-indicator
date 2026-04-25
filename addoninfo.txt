@@ -1,0 +1,9 @@
+"AddonInfo"
+{
+    "addonSteamAppID"   "1422450"
+    "addonTitle"        "Air Strafe HUD"
+    "addonVersion"      "1.0.0"
+    "addonTagLine"      "Air strafe zone indicator for Deadlock jump maps"
+    "addonAuthor"       ""
+    "addonDescription"  "Draws a fixed screen overlay each tick showing the current strafe angle and zone (ACCELERATING / NOT ACCELERATING / DECELERATING). For use on local servers and jump maps only — not compatible with matchmaking."
+}
