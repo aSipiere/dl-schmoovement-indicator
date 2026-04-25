@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    air_strafe_indicator.xml
+    Panorama layout for the air-strafe angle HUD element.
+    Sits centred horizontally, above the crosshair area.
+-->
+<root>
+    <styles>
+        <include src="s2r://panorama/styles/hud/air_strafe_indicator.css" />
+    </styles>
+    <scripts>
+        <include src="file://{resources}/scripts/hud/air_strafe_indicator.js" />
+    </scripts>
+
+    <!--
+        Outer container — hidden by default; JS shows/hides it each frame.
+        Positioned via CSS: centred horizontally, anchored ~20% from bottom.
+    -->
+    <Panel id="AirStrafeRoot" class="air-strafe-root">
+
+        <!-- SVG arc + needle -->
+        <Panel id="AirStrafeArcPanel" class="air-strafe-arc-panel">
+            <!--
+                Source 2 Panorama supports an <Image> panel that can reference
+                an SVG file, but inline SVG is not supported in XML layouts.
+                We use a single <Image> pointing to an SVG drawn at runtime by
+                the JS layer via the CanvasPanel API, which is the idiomatic
+                Source 2 approach for dynamic vector graphics.
+
+                Fallback: if CanvasPanel is unavailable, JS falls back to
+                rotating/translating plain <Panel> elements styled as arcs.
+            -->
+            <Panel id="AirStrafeCanvas" class="air-strafe-canvas" />
+
+            <!-- Needle: a thin pill that JS rotates around the arc origin -->
+            <Panel id="AirStrafeNeedle" class="air-strafe-needle">
+                <Panel class="air-strafe-needle-dot" />
+            </Panel>
+        </Panel>
+
+        <!-- Status label -->
+        <Label id="AirStrafeLabel" class="air-strafe-label" text="" />
+
+    </Panel>
+</root>

@@ -1,0 +1,71 @@
+/* air_strafe_indicator.css — styles for the air-strafe HUD panel */
+
+.air-strafe-root {
+    /* Centred horizontally, positioned above the crosshair (~20% from bottom) */
+    horizontal-align: center;
+    vertical-align:   bottom;
+    margin-bottom:    160px;
+
+    /* Semi-transparent dark pill background */
+    background-color: rgba(0, 0, 0, 0.45);
+    border-radius:    12px;
+
+    /* Content layout */
+    flow-children:    down;
+    align-items:      center;
+
+    /* Sizing — wide enough for the 180px canvas + 10px padding each side */
+    width:            200px;
+    padding:          8px 10px 6px 10px;
+
+    /* Render above normal HUD elements */
+    z-index:          100;
+
+    visibility:       collapse;   /* hidden until JS shows it */
+}
+
+/* Container that holds both the canvas and the needle overlay */
+.air-strafe-arc-panel {
+    width:    180px;
+    height:   90px;
+    overflow: noclip;
+    position: relative;
+}
+
+/* Canvas panel fills the arc-panel for SVG drawing */
+.air-strafe-canvas {
+    width:    180px;
+    height:   90px;
+}
+
+/* Needle: thin rectangle, pivot at its bottom-centre, over the canvas */
+.air-strafe-needle {
+    position:         absolute;
+    width:            2px;
+    height:           66px;           /* NEEDLE_LENGTH px */
+    background-color: transparent;    /* needle itself is transparent */
+    transform-origin: 50% 100%;
+    visibility:       collapse;
+}
+
+/* Dot at the tip of the needle */
+.air-strafe-needle-dot {
+    width:            8px;
+    height:           8px;
+    border-radius:    4px;
+    background-color: #ffffff;
+    horizontal-align: center;
+    margin-top:       0px;
+}
+
+/* Status label below the arc */
+.air-strafe-label {
+    font-size:      13px;
+    font-weight:    bold;
+    letter-spacing: 1px;
+    margin-top:     4px;
+    color:          #cccccc;
+    text-align:     center;
+    /* width matches root so it stays centred */
+    width:          180px;
+}
